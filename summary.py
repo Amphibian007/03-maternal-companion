@@ -43,26 +43,27 @@ def show_summary():
     )
     st.divider()
 
-    if not st.session_state.get("summary_shown", False):
-        system_prompt = build_system_prompt(profile)
-        messages = [
-            {
-                "role": "user",
-                "content": (
-                    "Please give me a personalized health summary for my current "
-                    "week of pregnancy. Cover nutrition, common symptoms I might "
-                    "experience, and one thing I should watch out for."
-                ),
-            }
-        ]
+    with st.expander("Your Health Summary", expanded=False):
+        if not st.session_state.get("summary_shown", False):
+            system_prompt = build_system_prompt(profile)
+            messages = [
+                {
+                    "role": "user",
+                    "content": (
+                        "Please give me a personalized health summary for my current "
+                        "week of pregnancy. Cover nutrition, common symptoms I might "
+                        "experience, and one thing I should watch out for."
+                    ),
+                }
+            ]
 
-        with st.spinner("Generating your health summary..."):
-            stream = get_response(messages, system_prompt)
+            with st.spinner("Generating your health summary..."):
+                stream = get_response(messages, system_prompt)
 
-        if stream is None:
-            st.error("Could not connect to Ollama. Make sure Ollama is running.")
+            if stream is None:
+                st.error("Could not connect to Ollama. Make sure Ollama is running.")
+            else:
+                st.session_state.summary_text = st.write_stream(stream)
+                st.session_state.summary_shown = True
         else:
-            st.session_state.summary_text = st.write_stream(stream)
-            st.session_state.summary_shown = True
-    else:
-        st.markdown(st.session_state.summary_text)
+            st.markdown(st.session_state.summary_text)

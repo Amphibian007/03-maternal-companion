@@ -15,7 +15,7 @@ _ERR = '<p style="color:#e74c3c; font-size:0.8rem; margin-top:30px">&#9888; {}</
 
 
 def show_intake_form():
-    st.title("Maternal Health Companion")
+    st.title("Maternal Health Companion!")
     st.subheader("Tell us about yourself")
 
     with st.form("intake_form"):
